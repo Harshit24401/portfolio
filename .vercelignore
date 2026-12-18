@@ -1,0 +1,8 @@
+# Local-only folders: never upload to Vercel.
+.superpowers
+.next
+.next-test
+.next-prod
+test-results
+playwright-report
+node_modules
