@@ -18,9 +18,18 @@ test('EagleEye has no public links and shows its private note', async ({ page })
   await expect(e.getByRole('link', { name: /case study/i })).toHaveAttribute('href', '/work/eagleeye');
 });
 
-test('no Live demo buttons for now', async ({ page }) => {
+test('Live demo buttons link to the running apps, and only where one exists', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('link', { name: /Live demo/ })).toHaveCount(0);
+  await expect(card(page, 'PeerCall').getByRole('link', { name: /Live demo/ })).toHaveAttribute(
+    'href',
+    'https://frontend-pied-three-36.vercel.app/',
+  );
+  await expect(card(page, 'face-sort').getByRole('link', { name: /Live demo/ })).toHaveAttribute(
+    'href',
+    'https://facesort-private.duckdns.org/',
+  );
+  await expect(card(page, 'EagleEye').getByRole('link', { name: /Live demo/ })).toHaveCount(0);
+  await expect(card(page, 'PeerCall').getByRole('link', { name: /Live demo/ })).toHaveAttribute('target', '_blank');
 });
 
 test('"Everything else is on GitHub" goes to the profile', async ({ page }) => {

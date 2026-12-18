@@ -11,8 +11,9 @@ test('flow-field sits behind the whole page and keeps flowing as you scroll', as
   await page.evaluate(() => scrollTo(0, document.body.scrollHeight / 2));
   await page.waitForTimeout(200);
   const a = await frames(page);
-  await page.waitForTimeout(400);
-  expect(await frames(page)).toBeGreaterThan(a + 5);
+  // Poll rather than count frames in a fixed window: under load the browser
+  // draws fewer frames per second, but it must keep drawing.
+  await expect.poll(() => frames(page), { timeout: 3000 }).toBeGreaterThan(a + 5);
 });
 
 test('flow-field is on case study pages too', async ({ page }) => {

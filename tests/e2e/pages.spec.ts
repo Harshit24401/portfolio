@@ -20,7 +20,7 @@ test('case study header: back link, track chips and only real links', async ({ p
   await expect(page.getByRole('link', { name: /All work/ })).toHaveAttribute('href', '/#work');
   await expect(page.getByText('Full-stack', { exact: true }).first()).toBeVisible();
   const head = page.locator('article header');
-  await expect(head.getByRole('link', { name: /Live demo/ })).toHaveCount(0);
+  await expect(head.getByRole('link', { name: /Live demo/ })).toHaveAttribute('href', 'https://frontend-pied-three-36.vercel.app/');
   await expect(head.getByRole('link', { name: /GitHub/ })).toHaveAttribute('href', 'https://github.com/Harshit24401/video-chat');
 });
 

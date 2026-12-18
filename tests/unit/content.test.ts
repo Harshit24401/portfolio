@@ -55,8 +55,13 @@ describe('data files', () => {
     expect(wip.map((w) => w.id)).toEqual(['job-hunt']);
   });
 
-  test('no project shows a live demo for now', async () => {
-    expect((await getProjects()).every((p) => p.links.live === null)).toBe(true);
+  test('live demos: PeerCall and face-sort, not EagleEye', async () => {
+    const live = Object.fromEntries((await getProjects()).map((p) => [p.slug, p.links.live]));
+    expect(live).toEqual({
+      eagleeye: null,
+      'face-sort': 'https://facesort-private.duckdns.org/',
+      peercall: 'https://frontend-pied-three-36.vercel.app/',
+    });
   });
 
   test('job-hunt card has exactly one current milestone and no link yet', () => {
